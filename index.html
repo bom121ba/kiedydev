@@ -2,22 +2,39 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <title>Odliczanie</title>
+  <title>Kiedy dev?</title>
   <style>
     body {
+      margin: 0;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
       font-family: Arial, sans-serif;
-      font-size: 40px;
-      background: #111;
+      background: radial-gradient(circle, #1a1a1a, #000);
       color: white;
+    }
+
+    .box {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    #countdown {
+      font-size: 36px;
+      letter-spacing: 2px;
     }
   </style>
 </head>
 <body>
-  <div id="countdown"></div>
+  <div class="box">
+    <h1>Kiedy dev?</h1>
+    <div id="countdown"></div>
+  </div>
 
   <script>
     const targetDate = new Date("2026-01-03T20:00:00").getTime();
@@ -27,7 +44,7 @@
       const diff = targetDate - now;
 
       if (diff <= 0) {
-        document.getElementById("countdown").innerText = "Czas minął!";
+        document.getElementById("countdown").innerText = "JUŻ!";
         return;
       }
 
@@ -37,7 +54,7 @@
       const s = Math.floor((diff / 1000) % 60);
 
       document.getElementById("countdown").innerText =
-        `${d}d ${h}h ${m}m ${s}s`;
+        `${d} dni ${h} godz ${m} min ${s} sek`;
     }, 1000);
   </script>
 </body>
